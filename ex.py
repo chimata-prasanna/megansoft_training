@@ -1,38 +1,87 @@
-# [ WHAT_TO_KEEP   for ITEM in COLLECTION   if CONDITION ]
-# nums = [1, 2, 3, 4, 5, 6]
-# evens_sq = [n * n for n in nums if n % 2 == 0]
-# print(evens_sq)
+# Shallow Copy
+# import copy
+# list1 = [[10, 20], [30, 40]]
+# list2 = copy.copy(list1)
+# list2[0][0] = 100
+# print("Original:", list1)
+# print("Copied:", list2)
+# # ex....
+# import copy
+# cart = [["Shirt",2],["Shoes",1],["Bag",3]]
+# order_cart = copy.copy(cart)
+# order_cart[0][1] = 5
+# print("Original Cart:", cart)
 
-# --- Dict Comprehension ---
-# square_map = {n: n * n for n in range(1,7) if n % 2 == 0}
-# print(square_map) # {2: 4, 4: 16, 6: 36}
+# # ex....
+# import copy
+# patients = [["Ravi", 101, "Fever"],["Priya", 102, "Cold"],["Ganesh", 103, "Headache"]]
+# doctor_records = copy.copy(patients)
+# doctor_records[1][2] = "High Fever"
+# print("Doctor Records:", doctor_records)
 
-# words = ["Python", "SQL", "python", "GenAI", "sql"]
-# unique_lower = {w for w in words}
-# print(unique_lower) # {'python', 'sql', 'genai'}
+# # ex....
+# students=[["prasanna",90],["madhuri",50]]
+# new_list=copy.copy(students)
+# new_list[0][1]=130
+# new_list[1][0]="hema"
+# new_list.append(["vyshu",150])
+# print(new_list)
+# print(students)
 
-# words = ["Python", "SQL", "python", "GenAI", "sql"]
-# unique_lower = {w for w in words}
-# print(unique_lower)
+# # ex....
+# person={"name":"prasanna","hobbies":["practising"]}
+# twin=person.copy()
+# twin["name"]="hema"
+# twin["hobbies"].append("dancing")
+# print(person)
+# print(twin)
 
+# # ex...
+# import copy
+# priya_cart = ["Rice", ["Apple", "Banana"], 500]
+# my_cart = copy.copy(priya_cart)
+# my_cart[0] = "Wheat"
+# my_cart[1].append("Mango")
+# my_cart[2] = 700
+# my_cart.append("Milk")
+# print(priya_cart)
+# print(my_cart)
 
-# compreshension
-# for i in range(1,10):
-#      for j in range(1,10):
-#         print(f"{i}*{j}={i*j}") 
+# ex...
+import copy
+a = [[1, 2], [3, 4]]
+b = copy.copy(a)
+b[0] = [7, 8]
+b[0].append(9)
+b[1].append(5)
+print(a)
+print(b)
 
-# compreshension
-# a=[f"{i}*{j}={i*j}" for i in range(1,10) for j in range(1,10)]
-# print(a)
+# # ex...
+# board = [["X", " "], [" ", "O"]]
+# trial = copy.deepcopy(board)
+# trial[0][1] = "X"
+# print(board[0]) 
 
-# matrix = [[1, 2, 3], [4, 5, 6]]
-# flat = []
-# for row in matrix:          # 1. Outer loop
-#     for num in row:         # 2. Inner loop
-#         flat.append(num)    # 3. Result
-# print(flat)  # [1, 2, 3, 4, 5, 6]
+# # ex...
+# import copy
+# a = [[1, 2], [3, 4]]
+# b = copy.deepcopy(a)
+# b[0][0] = 100
+# print(a) 
+# print(b)  
 
-# comprehenssion
-matrix = [[1, 2, 3], [4, 5, 6]]
-flat = [num for row in matrix for num in row]
-print(flat)
+# # ex...
+# a = [1, [2, [3, [4]]]]
+# b = copy.deepcopy(a)
+# b[1][1][1].append(5)
+# print(a)  
+# print(b) 
+
+# ex...
+import copy
+friend_list = [["Milk", "Bread"], ["Apple", "Banana"]]
+my_list = copy.deepcopy(friend_list)
+my_list[1].append("Mango")
+print(friend_list)  
+print(my_list)      
